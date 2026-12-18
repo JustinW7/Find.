@@ -1,0 +1,120 @@
+FIND — FINANCIAL INDEPENDENCE
+Version 1.14 | Android and interactive HTML
+==========================================
+
+OVERVIEW
+FIND is an offline-first personal finance planning prototype. It helps
+track income, expenses, budgets, recurring commitments and savings goals.
+
+REPOSITORY
+https://github.com/JustinW7/Find.
+Git: https://github.com/JustinW7/Find..git
+
+PROJECT STRUCTURE
+  FIND_Android_v1.14/  Latest Android source, Gradle build and manifest
+  ui/                 All available interactive HTML versions, v1 to v1.14
+                      and FIND_Life_Cost.html
+  FIND_DOCUMENTATION.txt   Feature list, setup and operational notes
+  README.md           Quick start
+
+LATEST UI
+Open ui/FIND_v1.14.html in a browser. It is self-contained and stores
+data locally with browser localStorage. Older UI versions are archived
+for reference, not intended as the current application.
+
+FEATURES
+1. Records
+   - Add, edit and delete income, expenses and transfers.
+   - Date defaults to today and can be changed.
+   - Search categories when adding a transaction.
+   - Income is hidden by default; eye button reveals it.
+   - Remaining balance, calendar, accounts and cashbooks.
+   - New expenses and income do not repeat by default.
+   - Optional daily, weekly, monthly, every 2 to 12 months, or yearly
+     repeats with scheduling options for the repeat day and next date.
+   - Manage recurring transactions in Settings.
+
+2. Analysis
+   - Income/expense analysis and category breakdowns.
+   - Term and medical insurance renewal countdowns, using dates set
+     in Settings.
+
+3. Budget
+   - Category-based budgets, spending progress and custom categories.
+
+4. Plan
+   - Next month: month selector, expected income, expected expense and
+     remaining balance. Manual plan items and scheduled recurring
+     transactions are combined for the selected month.
+   - Recurring projections are distinct from actual Records.
+   - Goals: target amount, saved amount and remaining amount, progress
+     indicators, contribution boxes based on Goal by parts, savings
+     additions and left/right goal navigation.
+   - Calculators: SIP, compound interest, simple interest, EMI, loan
+     prepayment, inflation, FIRE, retirement, emergency fund, savings,
+     salary, investment return, CAGR, real return, debt payoff,
+     break-even, rent vs buy and affordability.
+
+5. Settings
+   - Records settings for Expense and Income.
+   - Term and medical insurance dates.
+   - JSON backup/restore and CSV export.
+   - Made with the Grace of God.
+   - Support: justinvarghesew7@gmail.com
+
+6. Life Cost
+   - A separate HTML prototype is archived in ui/ (FIND_Life_Cost.html).
+
+ANDROID ARCHITECTURE
+Native Java Activity with Android WebView.
+The offline app UI is bundled at app/src/main/assets/index.html.
+No Flutter dependency. Application ID: com.find.finance.
+Version name: 1.14. Version code: 15.
+Minimum SDK: 26. Compile/target SDK: 35.
+Launcher: lowercase f, emerald/dark theme.
+
+BUILD ON LINUX
+Prerequisites: JDK 17, Android SDK platform 35, build-tools 35.0.0,
+Gradle 8.13 (AGP 8.13.2). Original build script uses installed or
+cached Gradle; a Gradle wrapper is not bundled.
+
+  git clone https://github.com/JustinW7/Find..git FIND
+  cd FIND/FIND_Android_v1.14
+  export ANDROID_HOME="$HOME/Android/Sdk"
+  export ANDROID_SDK_ROOT="$ANDROID_HOME"
+  bash build.sh
+
+APK: app/build/outputs/apk/debug/app-debug.apk
+The first compilation may require internet for dependencies.
+Transfer the APK to your phone and install it.
+
+LOCAL UI PREVIEW
+From the repository root:
+  xdg-open ui/FIND_v1.14.html
+
+Or serve over localhost:
+  cd ui
+  python3 -m http.server 8080
+Visit http://localhost:8080/FIND_v1.14.html
+
+UPDATING THE UI
+Edit ui/FIND_v1.14.html and copy the approved file into
+FIND_Android_v1.14/app/src/main/assets/index.html and
+FIND_Android_v1.14/FIND_v1.14.html, then rebuild the APK.
+For future versions update versionCode and versionName as appropriate.
+
+DATA AND LIMITATIONS
+- Runtime data lives in WebView localStorage, not encrypted SQLite.
+- Exported backups contain private data in plain text. Do not commit
+  personal backups, credentials, signing keys or local.properties.
+- Recurring transactions are processed when opening the app, rather
+  than by a guaranteed background service.
+- Calculators are estimates based on input assumptions, not advice.
+- No native biometric lock or background notifications.
+- Back up data before updating. Installing over an existing app
+  requires matching signing keys.
+- This repository preserves the supplied v1.14 source and all available
+  HTML snapshots. The Android APK has not been compiled or device-tested
+  as part of this packaging task.
+
+Made with the Grace of God.
